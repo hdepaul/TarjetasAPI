@@ -1,0 +1,54 @@
+.app-container {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.menu-principal {
+  background-color: #3f51b5;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.menu-header {
+  padding: 20px;
+  text-align: center;
+  background-color: #303f9f;
+}
+
+.menu-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  padding: 0 20px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+}
+
+.tab:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tab.active {
+  border-bottom-color: #ff9800;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.contenido-principal {
+  padding: 20px;
+}

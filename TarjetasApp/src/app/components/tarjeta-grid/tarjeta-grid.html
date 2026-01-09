@@ -1,0 +1,122 @@
+<div class="container">
+  <h1>Gestión de Tarjetas de Crédito</h1>
+
+  <!-- Filtros -->
+  <div class="filtros-container">
+    <div class="filtro-group">
+      <label for="filtroEstado">Filtrar por Estado:</label>
+      <input type="text" id="filtroEstado" [(ngModel)]="filtroEstado"
+             (ngModelChange)="aplicarFiltros()"
+             placeholder="Ej: HABILITADA, BLOQUEADA..."
+             class="filtro-input">
+    </div>
+
+    <div class="filtro-group">
+      <label for="filtroDocumento">Filtrar por Documento:</label>
+      <input type="text" id="filtroDocumento" [(ngModel)]="filtroDocumento"
+             (ngModelChange)="aplicarFiltros()"
+             placeholder="Ej: 12345678"
+             class="filtro-input">
+    </div>
+
+    <button class="btn-limpiar" (click)="limpiarFiltros()">
+      Limpiar Filtros
+    </button>
+  </div>
+
+  <div *ngIf="cargando" class="loader">
+    <p>Cargando...</p>
+  </div>
+
+  <div *ngIf="!cargando" class="table-container">
+    <table class="tarjetas-table">
+      <thead>
+        <tr>
+          <th>Número de Tarjeta</th>
+          <th>Titular</th>
+          <th>Cliente</th>
+          <th>Documento</th>
+          <th>Vencimiento</th>
+          <th>Estado Actual</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tarjeta of tarjetasFiltradas"
+            [class.selected]="tarjetaSeleccionada?.idTarjeta === tarjeta.idTarjeta"
+            [class.vencida]="tarjeta.estaVencida">
+          <td>{{ tarjeta.numeroTarjeta }}</td>
+          <td>{{ tarjeta.nombreEmbozado }}</td>
+          <td>{{ tarjeta.nombreCliente }}</td>
+          <td>{{ tarjeta.documentoCliente }}</td>
+          <td>
+            {{ tarjeta.vencimiento }}
+            <span *ngIf="tarjeta.estaVencida" class="badge vencida">VENCIDA</span>
+            <span *ngIf="!tarjeta.estaVencida" class="badge vigente">VIGENTE</span>
+          </td>
+          <td>
+            <span class="badge estado">{{ tarjeta.estadoActual }}</span>
+          </td>
+          <td>
+            <button class="btn-cambiar" (click)="seleccionarTarjeta(tarjeta)">
+              Cambiar Estado
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="tarjetasFiltradas.length === 0" class="no-data">
+      <p>{{ tarjetas.length === 0 ? 'No hay tarjetas para mostrar' : 'No se encontraron tarjetas con los filtros aplicados' }}</p>
+    </div>
+  </div>
+
+  <!-- Modal para cambiar estado -->
+  <div *ngIf="mostrarFormulario" class="modal-overlay" (click)="cerrarFormulario()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Cambiar Estado de Tarjeta</h2>
+
+      <div class="form-group">
+        <label>Tarjeta:</label>
+        <p><strong>{{ tarjetaSeleccionada?.numeroTarjeta }}</strong></p>
+      </div>
+
+      <div class="form-group">
+        <label>Titular:</label>
+        <p>{{ tarjetaSeleccionada?.nombreEmbozado }}</p>
+      </div>
+
+      <div class="form-group">
+        <label>Estado Actual:</label>
+        <p><span class="badge estado">{{ tarjetaSeleccionada?.estadoActual }}</span></p>
+      </div>
+
+      <div class="form-group">
+        <label for="nuevoEstado">Nuevo Estado: *</label>
+        <select id="nuevoEstado" [(ngModel)]="nuevoEstado" class="form-control" required>
+          <option value="0">Seleccione un estado...</option>
+          <option *ngFor="let estado of estados" [value]="estado.idEstado">
+            {{ estado.nombreEstado }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="motivoCambio">Motivo del Cambio:</label>
+        <textarea id="motivoCambio" [(ngModel)]="motivoCambio"
+                  class="form-control" rows="3"
+                  placeholder="Ingrese el motivo del cambio de estado..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="cerrarFormulario()" [disabled]="cargando">
+          Cancelar
+        </button>
+        <button class="btn-primary" (click)="cambiarEstado()"
+                [disabled]="!nuevoEstado || cargando">
+          {{ cargando ? 'Guardando...' : 'Guardar Cambio' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

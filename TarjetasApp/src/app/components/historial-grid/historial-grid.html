@@ -1,0 +1,61 @@
+<div class="container">
+  <h1>Histórico de Cambios de Estado</h1>
+
+  <!-- Selector de tarjeta -->
+  <div class="selector-container">
+    <div class="form-group">
+      <label for="tarjetaSelect">Seleccionar Tarjeta:</label>
+      <select id="tarjetaSelect" [(ngModel)]="tarjetaSeleccionada"
+              (ngModelChange)="cargarHistorial()"
+              class="form-control">
+        <option value="0">Seleccione una tarjeta...</option>
+        <option *ngFor="let tarjeta of tarjetas" [value]="tarjeta.idTarjeta">
+          {{ tarjeta.numeroTarjeta }} - {{ tarjeta.nombreEmbozado }} ({{ tarjeta.nombreCliente }})
+        </option>
+      </select>
+    </div>
+
+    <div *ngIf="tarjetaActual" class="tarjeta-info">
+      <h3>Información de la Tarjeta</h3>
+      <p><strong>Número:</strong> {{ tarjetaActual.numeroTarjeta }}</p>
+      <p><strong>Titular:</strong> {{ tarjetaActual.nombreEmbozado }}</p>
+      <p><strong>Cliente:</strong> {{ tarjetaActual.nombreCliente }}</p>
+      <p><strong>Estado Actual:</strong> <span class="badge">{{ tarjetaActual.estadoActual }}</span></p>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="loader">
+    <p>Cargando histórico...</p>
+  </div>
+
+  <!-- Tabla de histórico -->
+  <div *ngIf="!cargando && historial.length > 0" class="table-container">
+    <h2>Histórico de Cambios</h2>
+    <table class="historial-table">
+      <thead>
+        <tr>
+          <th>Fecha y Hora</th>
+          <th>Estado Anterior</th>
+          <th>Estado Nuevo</th>
+          <th>Motivo del Cambio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of historial">
+          <td>{{ formatearFecha(item.fechaCambio) }}</td>
+          <td><span class="badge estado-anterior">{{ item.estadoAnterior }}</span></td>
+          <td><span class="badge estado-nuevo">{{ item.estadoNuevo }}</span></td>
+          <td>{{ item.motivoCambio || 'Sin motivo especificado' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!cargando && tarjetaSeleccionada > 0 && historial.length === 0" class="no-data">
+    <p>No hay cambios de estado registrados para esta tarjeta</p>
+  </div>
+
+  <div *ngIf="!cargando && tarjetaSeleccionada === 0" class="no-data">
+    <p>Seleccione una tarjeta para ver su histórico de cambios de estado</p>
+  </div>
+</div>

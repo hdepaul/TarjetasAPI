@@ -1,0 +1,24 @@
+<div class="app-container">
+  <nav class="menu-principal">
+    <div class="menu-header">
+      <h1>{{ title }}</h1>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab" 
+              [class.active]="vistaActual === 'tarjetas'"
+              (click)="cambiarVista('tarjetas')">
+        Gestión de Tarjetas
+      </button>
+      <button class="tab"
+              [class.active]="vistaActual === 'historial'"
+              (click)="cambiarVista('historial')">
+        Histórico de Cambios
+      </button>
+    </div>
+  </nav>
+
+  <main class="contenido-principal">
+    <app-tarjeta-grid *ngIf="vistaActual === 'tarjetas'"></app-tarjeta-grid>
+    <app-historial-grid *ngIf="vistaActual === 'historial'"></app-historial-grid>
+  </main>
+</div>

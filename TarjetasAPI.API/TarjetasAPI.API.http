@@ -1,0 +1,6 @@
+@TarjetasAPI.API_HostAddress = http://localhost:5103
+
+GET {{TarjetasAPI.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

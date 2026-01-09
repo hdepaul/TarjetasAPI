@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TarjetasAPI.API/TarjetasAPI.API.csproj" />
+  <Project Path="TarjetasAPI.Application/TarjetasAPI.Application.csproj" />
+  <Project Path="TarjetasAPI.Domain/TarjetasAPI.Domain.csproj" />
+  <Project Path="TarjetasAPI.Infrastructure/TarjetasAPI.Infrastructure.csproj" />
+</Solution>
